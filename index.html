@@ -1,0 +1,4111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Sharma — Independent Creator &amp; Digital Explorer</title>
+  <meta name="description" content="Personal portfolio of Priyanshu Sharma — independent creator, builder, and technology enthusiast turning curiosity into interactive digital experiences." />
+  <meta name="author" content="Priyanshu Sharma" />
+  <meta name="theme-color" content="#FAF9F6" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Priyanshu Sharma — Curiosity Meets Creation" />
+  <meta property="og:description" content="Explore the digital universe of Priyanshu Sharma: Owl Study, Dayflow, Inkspace, World.com, and Tribe." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Priyanshu Sharma — Digital Explorer" />
+  <meta name="twitter:description" content="Independent creator, builder and technology enthusiast." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D0D0F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1'%3EPS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Geist, Cormorant Garamond, Great Vibes, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Geist:wght@300;400;500;600;700;800&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FAF9F6;
+      --bg-warm: #F2EFE8;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-dark: #07080B;
+      --bg-dark-elevated: #0F1117;
+
+      --ink: #0D0D0F;
+      --ink-secondary: #585863;
+      --ink-muted: #8A8A96;
+      --ink-light: #F8F7F4;
+      --ink-light-muted: rgba(248, 247, 244, 0.65);
+
+      --blue: #1E6BFF;
+      --blue-soft: rgba(30, 107, 255, 0.12);
+      --emerald: #0EA57A;
+      --emerald-soft: rgba(14, 165, 122, 0.12);
+
+      --border: rgba(13, 13, 15, 0.08);
+      --border-strong: rgba(13, 13, 15, 0.16);
+      --border-dark: rgba(255, 255, 255, 0.11);
+
+      --shadow-sm: 0 4px 18px rgba(13, 13, 15, 0.04);
+      --shadow-md: 0 18px 48px rgba(13, 13, 15, 0.07);
+      --shadow-lg: 0 32px 80px rgba(13, 13, 15, 0.11);
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 36px;
+
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-calligraphy: 'Great Vibes', cursive;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .calligraphy {
+      font-family: var(--font-calligraphy);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .split-word {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.06em;
+    }
+
+    .split-word-inner {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      selection-background-color: var(--blue);
+    }
+
+    ::selection {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. TRANSFORMING SCROLL PROGRESS & CUSTOM CURSOR
+       ========================================================================== */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 90;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--emerald));
+      transform-origin: left center;
+      transition: background 0.4s ease;
+    }
+
+    .chapter-hud {
+      position: fixed;
+      bottom: 20px;
+      right: clamp(20px, 4vw, 48px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(250, 249, 246, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      pointer-events: none;
+      transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, opacity 0.4s ease;
+    }
+
+    @media (max-width: 768px) {
+      .chapter-hud { display: none; }
+    }
+
+    .chapter-hud.is-dark {
+      background: rgba(15, 17, 23, 0.75);
+      border-color: var(--border-dark);
+      color: var(--ink-light-muted);
+    }
+
+    .chapter-hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      transition: background 0.4s ease;
+    }
+
+    .chapter-hud.is-dark .chapter-hud-dot {
+      background: var(--emerald);
+    }
+
+    /* Custom Cursor & Ambient Light (Desktop fine-pointer only) */
+    .cursor-dot,
+    .cursor-ring,
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform, opacity;
+    }
+
+    .cursor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      margin-left: -3.5px;
+      margin-top: -3.5px;
+      transition: opacity 0.25s ease, transform 0.2s var(--ease-out-expo), background 0.3s ease;
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(30, 107, 255, 0.45);
+      margin-left: -17px;
+      margin-top: -17px;
+      transition: width 0.28s var(--ease-out-expo), height 0.28s var(--ease-out-expo), margin 0.28s var(--ease-out-expo), border-color 0.3s ease, background 0.3s ease, opacity 0.25s ease;
+    }
+
+    .cursor-ring.is-hovering {
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      margin-top: -27px;
+      border-color: var(--emerald);
+      background: rgba(14, 165, 122, 0.08);
+    }
+
+    .cursor-glow {
+      width: 420px;
+      height: 420px;
+      margin-left: -210px;
+      margin-top: -210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 107, 255, 0.065) 0%, rgba(14, 165, 122, 0.03) 40%, transparent 70%);
+      z-index: 1;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring, .cursor-glow { display: none !important; }
+    }
+
+    /* ==========================================================================
+       3. CINEMATIC INTRO OVERLAY
+       ========================================================================== */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      will-change: transform, opacity, filter;
+    }
+
+    .intro-overlay.is-hidden {
+      display: none;
+    }
+
+    .intro-ambient {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 107, 255, 0.22) 0%, rgba(14, 165, 122, 0.09) 45%, transparent 72%);
+      filter: blur(40px);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .intro-monogram-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 32px;
+    }
+
+    .intro-monogram-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .intro-ring-glow {
+      stroke: url(#introGrad);
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      filter: drop-shadow(0 0 14px rgba(30, 107, 255, 0.65));
+    }
+
+    .intro-ps-text {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: -0.04em;
+      fill: #FAF9F6;
+      opacity: 0;
+    }
+
+    .intro-progress-track {
+      width: min(280px, 70vw);
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .intro-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--emerald));
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .intro-phrase {
+      font-family: var(--font-calligraphy);
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      color: var(--ink-light);
+      letter-spacing: 0.01em;
+      opacity: 0;
+      transform: translateY(12px);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .intro-welcome {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(248, 247, 244, 0.56);
+      opacity: 0;
+      transform: translateY(8px);
+      text-align: center;
+    }
+
+    .intro-skip {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(248, 247, 244, 0.65);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .intro-skip:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ==========================================================================
+       4. FLOATING PREMIUM NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1320px, calc(100% - 32px));
+      z-index: 80;
+      padding: 12px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.4s var(--ease-out-expo), backdrop-filter 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, padding 0.35s ease;
+    }
+
+    .navbar.is-scrolled {
+      background: rgba(250, 249, 246, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 20px;
+    }
+
+    .navbar.is-dark-section.is-scrolled {
+      background: rgba(11, 13, 18, 0.72);
+      border-color: var(--border-dark);
+      color: var(--ink-light);
+    }
+
+    .nav-logo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: transform 0.3s var(--ease-out-expo);
+      user-select: none;
+    }
+
+    .nav-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--bg-ivory);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out-expo), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar.is-dark-section.is-scrolled .nav-logo-badge {
+      background: var(--bg-ivory);
+      color: var(--ink);
+    }
+
+    .nav-logo:hover .nav-logo-badge {
+      transform: scale(1.08) rotate(-4deg);
+      box-shadow: 0 0 0 4px var(--blue-soft);
+    }
+
+    .nav-logo-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--blue);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-logo-pulse.is-ping {
+      animation: logoPing 0.55s var(--ease-out-expo);
+    }
+
+    @keyframes logoPing {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink-secondary);
+      padding: 6px 4px;
+      transition: color 0.25s ease;
+      display: inline-block;
+    }
+
+    .navbar.is-dark-section.is-scrolled .nav-link {
+      color: rgba(248, 247, 244, 0.7);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 2px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--blue), var(--emerald));
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s var(--ease-out-expo);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--ink);
+    }
+
+    .navbar.is-dark-section.is-scrolled .nav-link:hover,
+    .navbar.is-dark-section.is-scrolled .nav-link.is-active {
+      color: #ffffff;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ideas-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.55);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.is-dark-section.is-scrolled .ideas-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-dark);
+      color: var(--ink-light);
+    }
+
+    .ideas-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      position: relative;
+    }
+
+    .ideas-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid var(--emerald);
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-toggle span {
+      width: 16px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.3s var(--ease-out-expo), opacity 0.2s ease;
+    }
+
+    .nav-toggle.is-open span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .nav-toggle.is-open span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    /* Mobile Full-Screen Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px 28px 40px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity 0.4s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .mobile-menu-link {
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+      color: rgba(248, 247, 244, 0.85);
+      transition: color 0.25s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .mobile-menu-link span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--blue);
+    }
+
+    .mobile-menu-link:hover {
+      color: #ffffff;
+      transform: translateX(8px);
+    }
+
+    .mobile-menu-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-light-muted);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .ideas-pill { display: none; }
+      .nav-toggle { display: inline-flex; }
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (FULL-SCREEN + THREE.JS DIGITAL SCULPTURE)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: clamp(110px, 14vh, 150px) 0 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow-line {
+      width: 28px;
+      height: 1px;
+      background: var(--blue);
+    }
+
+    .hero-greeting {
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-size: clamp(3.4rem, 7.6vw, 6.75rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline .line-wrap {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .hero-headline .word-serif {
+      font-family: var(--font-calligraphy);
+      font-weight: 400;
+      font-size: 1.14em;
+      letter-spacing: 0.01em;
+      color: var(--blue);
+      display: inline-block;
+      padding-right: 0.08em;
+    }
+
+    .hero-statement-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg-ivory);
+      box-shadow: 0 12px 30px rgba(13, 13, 15, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+      box-shadow: 0 16px 36px rgba(30, 107, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: #ffffff;
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .btn:hover .btn-arrow-right {
+      transform: translateX(4px);
+    }
+
+    /* Interactive 3D Sculpture Stage (Three.js + Floating Glass Windows) */
+    .hero-sculpture {
+      position: relative;
+      height: clamp(380px, 56vh, 560px);
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 50% 45%, rgba(30, 107, 255, 0.08), rgba(14, 165, 122, 0.04) 48%, rgba(242, 239, 232, 0.6) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .sculpture-ring-css {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px dashed rgba(30, 107, 255, 0.2);
+      pointer-events: none;
+      z-index: 2;
+      animation: slowSpin 34s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .glass-window {
+      position: absolute;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 42px rgba(13, 13, 15, 0.09);
+      padding: 14px 16px;
+      pointer-events: auto;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+      will-change: transform;
+    }
+
+    .glass-window:hover {
+      border-color: rgba(30, 107, 255, 0.45);
+      box-shadow: 0 24px 54px rgba(30, 107, 255, 0.14);
+    }
+
+    @keyframes floatWindowA {
+      0%, 100% { translate: 0px 0px; }
+      50% { translate: 0px -10px; }
+    }
+    @keyframes floatWindowB {
+      0%, 100% { translate: 0px 0px; }
+      50% { translate: 0px 10px; }
+    }
+
+    .gw-top {
+      top: 8%;
+      left: 7%;
+      width: 196px;
+      animation: floatWindowA 6.5s ease-in-out infinite;
+    }
+
+    .gw-right {
+      top: 28%;
+      right: 6%;
+      width: 184px;
+      animation: floatWindowB 7.4s ease-in-out infinite;
+    }
+
+    .gw-bottom {
+      bottom: 9%;
+      left: 14%;
+      width: 224px;
+      animation: floatWindowA 8.2s ease-in-out infinite 1s;
+    }
+
+    .gw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .gw-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .gw-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(13, 13, 15, 0.18);
+    }
+
+    .gw-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .gw-sub {
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .gw-bar {
+      margin-top: 10px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(13, 13, 15, 0.06);
+      overflow: hidden;
+    }
+
+    .gw-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--emerald));
+    }
+
+    .hero-clock-chip {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      z-index: 4;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(13, 13, 15, 0.85);
+      color: #FAF9F6;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 36px;
+      background: rgba(13, 13, 15, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--blue);
+      animation: scrollLine 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { top: -100%; }
+      50% { top: 0%; }
+      100% { top: 100%; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-sculpture {
+        height: 380px;
+      }
+      .scroll-cue { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-sculpture {
+        height: 360px;
+      }
+      .gw-top { width: 144px; top: 5%; left: 4%; padding: 10px 12px; }
+      .gw-right { width: 140px; top: 20%; right: 4%; padding: 10px 12px; }
+      .gw-bottom { width: 164px; bottom: 7%; left: 4%; padding: 10px 12px; }
+    }
+
+    /* ==========================================================================
+       6. SHARED SECTION TYPOGRAPHY
+       ========================================================================== */
+    .section {
+      padding: clamp(88px, 12vw, 156px) 0;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+
+    .section-tag::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section-heading {
+      font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      color: var(--ink-secondary);
+      max-width: 580px;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       7. ABOUT SECTION (SPLIT-SCREEN + THREE.JS KINETIC SCULPTURE)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+    }
+
+    .about-copy {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 560px;
+    }
+
+    .about-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .about-signature {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .signature-svg {
+      width: 110px;
+      height: 46px;
+      overflow: visible;
+    }
+
+    .signature-path {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-canvas-card {
+      position: relative;
+      height: 300px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, #F3F1EA, #EAE6DC);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    #about-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .about-canvas-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      background: rgba(250, 249, 246, 0.78);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .identity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .identity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .identity-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(30, 107, 255, 0.3);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .identity-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .identity-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .identity-sub {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    @media (max-width: 960px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .identity-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .identity-sub { text-align: left; }
+    }
+
+    /* ==========================================================================
+       8. PROJECT UNIVERSE — HORIZONTAL & ASYMMETRIC SHOWCASE (EXACTLY 5)
+       ========================================================================== */
+    .projects-section {
+      padding: clamp(88px, 11vw, 140px) 0;
+      background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-warm) 50%, var(--bg-ivory) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .projects-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .projects-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proj-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.78);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: all 0.25s ease;
+    }
+
+    .proj-nav-btn:hover {
+      background: var(--ink);
+      color: var(--bg-ivory);
+      border-color: var(--ink);
+    }
+
+    .projects-track-outer {
+      position: relative;
+      width: 100%;
+    }
+
+    .projects-track {
+      display: flex;
+      gap: clamp(20px, 3vw, 36px);
+      padding: 12px clamp(20px, 4vw, 56px) 32px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .projects-track::-webkit-scrollbar { display: none; }
+
+    .project-card {
+      flex: 0 0 min(86vw, 760px);
+      scroll-snap-align: center;
+      border-radius: var(--radius-xl);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 460px;
+      position: relative;
+      transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s ease, border-color 0.35s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(30, 107, 255, 0.35), rgba(14, 165, 122, 0.25), transparent 60%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-visual {
+      position: relative;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .project-visual-inner {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border-radius: var(--radius-md);
+      position: relative;
+      transition: transform 0.65s var(--ease-out-expo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-card:hover .project-visual-inner {
+      transform: scale(1.035);
+    }
+
+    .project-info {
+      padding: clamp(28px, 3.5vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin: 10px 0 14px;
+    }
+
+    .project-desc {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      width: fit-content;
+      transition: background 0.3s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .project-cta:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* Project-specific unique visual identities */
+    /* 01: OWL STUDY — Blue & White Notebook / Learning Cards */
+    .pv-owl {
+      background: linear-gradient(145deg, #EEF4FF, #DCE9FF);
+    }
+    .owl-notebook {
+      width: 86%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(30, 107, 255, 0.14);
+      border: 1px solid rgba(30, 107, 255, 0.15);
+    }
+    .owl-line {
+      height: 8px;
+      border-radius: 999px;
+      background: #E8F0FF;
+      margin-bottom: 10px;
+    }
+    .owl-line.accent {
+      width: 54%;
+      background: linear-gradient(90deg, #1E6BFF, #60A5FA);
+    }
+    .owl-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .owl-mini-card {
+      padding: 10px;
+      border-radius: 10px;
+      background: #F6F9FF;
+      border: 1px solid rgba(30, 107, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #1E40AF;
+    }
+
+    /* 02: DAYFLOW — Minimal Personal OS Widgets */
+    .pv-dayflow {
+      background: linear-gradient(145deg, #F3F4F6, #E5E7EB);
+    }
+    .df-grid {
+      width: 88%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .df-widget {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(13, 13, 15, 0.08);
+      box-shadow: 0 12px 28px rgba(13, 13, 15, 0.06);
+    }
+    .df-widget-wide {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .df-time {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .df-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+    .df-check i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    /* 03: INKSPACE — Creative Editorial Composition */
+    .pv-inkspace {
+      background: linear-gradient(145deg, #111216, #1D1F27);
+      color: #FAF9F6;
+    }
+    .ink-canvas {
+      width: 88%;
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      position: relative;
+    }
+    .ink-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .ink-stroke {
+      width: 72%;
+      height: 2px;
+      background: linear-gradient(90deg, #FAF9F6, var(--blue), transparent);
+      margin-bottom: 14px;
+    }
+    .ink-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(250, 249, 246, 0.6);
+    }
+
+    /* 04: WORLD.COM — Interactive Globe & Country Cards */
+    .pv-world {
+      background: linear-gradient(145deg, #E8F2FF, #D6E9FF);
+    }
+    .world-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .world-globe-svg {
+      width: 176px;
+      height: 176px;
+      animation: slowSpin 28s linear infinite;
+    }
+    .world-pin-card {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(30, 107, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink);
+      box-shadow: 0 12px 26px rgba(30, 107, 255, 0.14);
+    }
+
+    /* 05: TRIBE — Social Overlapping Avatars & Post Cards */
+    .pv-tribe {
+      background: linear-gradient(145deg, #ECFDF7, #E0F2FE);
+    }
+    .tribe-stage {
+      width: 86%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tribe-avatars {
+      display: flex;
+      align-items: center;
+    }
+    .tribe-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      margin-left: -10px;
+      box-shadow: 0 6px 14px rgba(13, 13, 15, 0.1);
+    }
+    .tribe-avatar:first-child { margin-left: 0; }
+    .tribe-post {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(13, 13, 15, 0.08);
+      box-shadow: 0 14px 30px rgba(14, 165, 122, 0.1);
+    }
+    .tribe-line {
+      height: 7px;
+      border-radius: 999px;
+      background: #E5E7EB;
+      margin-top: 8px;
+    }
+
+    /* Cursor-following Project Preview Badge */
+    .project-cursor-badge {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.9);
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-out-expo);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-cursor-badge.is-visible {
+      opacity: 1;
+      transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(1);
+    }
+
+    @media (max-width: 820px) {
+      .projects-track {
+        flex-direction: column;
+        overflow-x: visible;
+        scroll-snap-type: none;
+        padding: 0 clamp(20px, 4vw, 56px);
+      }
+      .project-card {
+        flex: none;
+        width: 100%;
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .project-visual { padding: 20px 20px 0; }
+      .project-visual-inner { min-height: 230px; }
+      .proj-nav-btn { display: none; }
+      .project-cursor-badge { display: none; }
+    }
+
+    /* ==========================================================================
+       9. SKILLS — WHAT I EXPLORE (NO PERCENTAGES)
+       ========================================================================== */
+    .skills-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 28px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.4s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(30, 107, 255, 0.35);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--ease-out-expo), background 0.3s ease, color 0.3s ease;
+    }
+
+    .skill-card:hover .skill-icon {
+      transform: scale(1.08) rotate(-4deg);
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .skill-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(13, 13, 15, 0.04);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .skill-line {
+      height: 1.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--emerald), transparent);
+      transform: scaleX(0.35);
+      transform-origin: left center;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .skill-card:hover .skill-line {
+      transform: scaleX(1);
+    }
+
+    @media (max-width: 1140px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       10. BEYOND CODE — ASYMMETRIC EDITORIAL SECTION
+       ========================================================================== */
+    .beyond-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .beyond-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .beyond-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .beyond-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 165, 122, 0.4);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .beyond-card-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .beyond-card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .beyond-art {
+      position: relative;
+      height: 390px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(155deg, #0D0D0F, #171B26);
+      color: var(--ink-light);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .beyond-magnetic-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      line-height: 1.1;
+      z-index: 2;
+    }
+
+    .mag-word {
+      display: inline-block;
+      transition: transform 0.25s var(--ease-out-expo), color 0.25s ease;
+      cursor: default;
+    }
+
+    .mag-word:hover {
+      color: var(--blue);
+    }
+
+    .beyond-orb {
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 107, 255, 0.45), rgba(14, 165, 122, 0.2) 55%, transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    @media (max-width: 960px) {
+      .beyond-grid { grid-template-columns: 1fr; }
+      .beyond-list { grid-template-columns: 1fr; }
+      .beyond-art { height: 280px; }
+    }
+
+    /* ==========================================================================
+       11. MY CREATIVE PHILOSOPHY (DRAMATIC DARK SECTION + THREE.JS COSMOS)
+       ========================================================================== */
+    .philosophy-section {
+      position: relative;
+      min-height: 100svh;
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: clamp(100px, 14vw, 180px) 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #cosmos-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .philosophy-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .philosophy-words {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 28px 0 40px;
+    }
+
+    .philosophy-word {
+      font-size: clamp(3.4rem, 10vw, 8.5rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      color: rgba(248, 247, 244, 0.16);
+      transition: color 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+      will-change: transform, color;
+    }
+
+    .philosophy-word.is-lit {
+      color: #FAF9F6;
+    }
+
+    .philosophy-word.is-lit.accent-blue {
+      color: #60A5FA;
+    }
+
+    .philosophy-word.is-lit.accent-emerald {
+      color: #34D399;
+    }
+
+    .philosophy-copy {
+      max-width: 620px;
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      line-height: 1.65;
+      color: var(--ink-light-muted);
+    }
+
+    /* ==========================================================================
+       12. SECRET INTERACTIVE EXPERIENCE (3x PS CLICK OR 'P' KEY)
+       ========================================================================== */
+    .secret-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: radial-gradient(circle at 50% 40%, #0D162E 0%, #05060A 75%);
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+
+    .secret-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    #secret-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .secret-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .secret-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -0.04em;
+      background: rgba(30, 107, 255, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      box-shadow: 0 0 44px rgba(30, 107, 255, 0.45), inset 0 0 20px rgba(14, 165, 122, 0.3);
+      animation: floatY 4s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .secret-title {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+
+    .secret-title span {
+      font-family: var(--font-calligraphy);
+      font-weight: 400;
+      font-size: 1.18em;
+      color: #60A5FA;
+    }
+
+    .secret-btn {
+      margin-top: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .secret-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       13. CONTACT SECTION (NO FORM — MAGNETIC EMAIL CARDS)
+       ========================================================================== */
+    .contact-section {
+      padding: clamp(96px, 13vw, 164px) 0;
+      position: relative;
+    }
+
+    .contact-heading {
+      font-size: clamp(2.8rem, 6.8vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      max-width: 920px;
+    }
+
+    .email-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .email-card {
+      padding: clamp(24px, 3vw, 36px);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .email-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .email-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .email-address {
+      font-size: clamp(1.15rem, 2vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      word-break: break-all;
+      transition: color 0.25s ease;
+    }
+
+    .email-card:hover .email-address {
+      color: var(--blue);
+    }
+
+    .email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .email-action-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .email-action-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .email-action-btn.is-copied {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    @media (max-width: 820px) {
+      .email-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       14. PREMIUM OVERSIZED FOOTER & 404 MODAL
+       ========================================================================== */
+    .footer {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: clamp(64px, 8vw, 108px) 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-glow {
+      position: absolute;
+      bottom: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(900px, 90vw);
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30, 107, 255, 0.25), rgba(14, 165, 122, 0.14) 50%, transparent 75%);
+      filter: blur(50px);
+      opacity: 0.4;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .footer.is-bottom-lit .footer-glow {
+      opacity: 1;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 247, 244, 0.48);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      color: rgba(248, 247, 244, 0.8);
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: #60A5FA;
+    }
+
+    .footer-wordmark {
+      margin: 44px 0 28px;
+      font-size: clamp(2.6rem, 9.2vw, 8.2rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      text-align: center;
+      color: #FAF9F6;
+      user-select: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(248, 247, 244, 0.56);
+    }
+
+    .back-to-top {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-dark);
+      color: var(--ink-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .back-to-top:hover {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    /* Custom 404 Easter Egg View */
+    .not-found-view {
+      position: fixed;
+      inset: 0;
+      z-index: 9600;
+      background: var(--bg-ivory);
+      color: var(--ink);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .not-found-view.is-visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       PPT / KEYNOTE SLIDE VIEWER FOR PROJECTS
+       ========================================================================== */
+    .ppt-launch-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg-ivory);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .ppt-launch-btn:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(30, 107, 255, 0.24);
+    }
+
+    .ppt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9550;
+      background: #090A0F;
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(18px, 3vw, 36px);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+      transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
+    }
+
+    .ppt-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .ppt-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ppt-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(248, 247, 244, 0.65);
+    }
+
+    .ppt-progress-track {
+      flex: 1;
+      max-width: 320px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ppt-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--blue), var(--emerald));
+      transition: width 0.45s var(--ease-out-expo);
+    }
+
+    .ppt-close-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: all 0.25s ease;
+    }
+
+    .ppt-close-btn:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .ppt-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    .ppt-visual-box {
+      height: clamp(260px, 48vh, 460px);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: var(--ink);
+    }
+
+    .ppt-visual-box .project-visual-inner {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ppt-slide-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: #60A5FA;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ppt-slide-title {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+
+    .ppt-slide-desc {
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      line-height: 1.65;
+      color: rgba(248, 247, 244, 0.74);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .ppt-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ppt-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ppt-dot {
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .ppt-dot.is-active {
+      width: 48px;
+      background: linear-gradient(90deg, var(--blue), var(--emerald));
+    }
+
+    .ppt-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ppt-arrow-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .ppt-arrow-btn:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .ppt-stage {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .ppt-visual-box {
+        height: 240px;
+        padding: 18px;
+      }
+    }
+
+    /* ==========================================================================
+       15. ACCESSIBILITY & REDUCED MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .cursor-dot, .cursor-ring, .cursor-glow { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Line -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Live Chapter Indicator HUD -->
+  <div class="chapter-hud" id="chapterHud" aria-hidden="true">
+    <span class="chapter-hud-dot"></span>
+    <span id="chapterHudText">01 / HERO</span>
+  </div>
+
+  <!-- Custom Magnetic Cursor & Ambient Light -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Cursor-Following Project Preview Pill -->
+  <div class="project-cursor-badge" id="projectCursorBadge" aria-hidden="true">EXPLORE PROJECT ↗</div>
+
+  <!-- ========================================================================
+       CINEMATIC INTRODUCTION
+       ======================================================================== -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Introduction">
+    <div class="intro-ambient" id="introAmbient"></div>
+
+    <div class="intro-monogram-wrap">
+      <svg class="intro-monogram-svg" viewBox="0 0 112 112" aria-hidden="true">
+        <defs>
+          <linearGradient id="introGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E6BFF" />
+            <stop offset="100%" stop-color="#0EA57A" />
+          </linearGradient>
+        </defs>
+        <circle class="intro-ring-glow" id="introRing" cx="56" cy="56" r="48" />
+        <text class="intro-ps-text" id="introPsText" x="56" y="66" text-anchor="middle">PS</text>
+      </svg>
+    </div>
+
+    <div class="intro-progress-track">
+      <div class="intro-progress-fill" id="introProgressFill"></div>
+    </div>
+
+    <p class="intro-phrase" id="introPhrase">Ideas become reality.</p>
+    <p class="intro-welcome" id="introWelcome">WELCOME TO THE WORLD OF PRIYANSHU SHARMA</p>
+
+    <button class="intro-skip" id="introSkipBtn" type="button">Skip Intro →</button>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING PREMIUM NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <button class="nav-logo magnetic" id="psLogoBtn" type="button" aria-label="Priyanshu Sharma — PS Monogram (Click 3 times for a surprise)">
+      <span class="nav-logo-badge">
+        PS
+        <span class="nav-logo-pulse" id="logoPulse"></span>
+      </span>
+    </button>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link magnetic is-active" href="#home" data-section="home">Home</a></li>
+        <li><a class="nav-link magnetic" href="#about" data-section="about">About</a></li>
+        <li><a class="nav-link magnetic" href="#projects" data-section="projects">Projects</a></li>
+        <li><a class="nav-link magnetic" href="#skills" data-section="skills">Skills</a></li>
+        <li><a class="nav-link magnetic" href="#beyond" data-section="beyond">Beyond Code</a></li>
+        <li><a class="nav-link magnetic" href="#contact" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <div class="ideas-pill" aria-label="Status: Open to ideas">
+        <span class="ideas-dot" aria-hidden="true"></span>
+        <span>OPEN TO IDEAS</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu-links">
+      <li><a class="mobile-menu-link" href="#home"><span>01</span>Home</a></li>
+      <li><a class="mobile-menu-link" href="#about"><span>02</span>About</a></li>
+      <li><a class="mobile-menu-link" href="#projects"><span>03</span>Projects</a></li>
+      <li><a class="mobile-menu-link" href="#skills"><span>04</span>Skills</a></li>
+      <li><a class="mobile-menu-link" href="#beyond"><span>05</span>Beyond Code</a></li>
+      <li><a class="mobile-menu-link" href="#contact"><span>06</span>Contact</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <span>OPEN TO IDEAS</span>
+      <span>PRIYANSHU SHARMA</span>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="home" data-chapter="01 / HERO">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow hero-stagger">
+              <span class="hero-eyebrow-line" aria-hidden="true"></span>
+              <span>INDEPENDENT CREATOR · DIGITAL EXPLORER</span>
+            </div>
+
+            <p class="hero-greeting hero-stagger">Hello, I'm Priyanshu Sharma.</p>
+
+            <h1 class="hero-headline" id="heroHeadline">
+              <span class="line-wrap"><span class="hero-line">Curiosity.</span></span>
+              <span class="line-wrap"><span class="hero-line word-serif">Meets</span></span>
+              <span class="line-wrap"><span class="hero-line">Creation.</span></span>
+            </h1>
+
+            <p class="hero-desc hero-stagger">
+              I'm a curious creator, builder and technology enthusiast who enjoys turning ideas into digital experiences. I explore technology, design and creativity by building products and experimenting with new possibilities.
+            </p>
+
+            <div class="hero-actions hero-stagger">
+              <a class="btn btn-primary magnetic" href="#projects">
+                <span>Explore My Universe</span>
+                <span class="btn-arrow-right" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-secondary magnetic" href="#contact">
+                <span>Let's Connect</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive 3D-Inspired Digital Sculpture (Three.js + Glass Windows) -->
+          <div class="hero-sculpture" id="heroSculpture" aria-label="Interactive 3D digital sculpture">
+            <canvas id="hero-canvas"></canvas>
+            <div class="sculpture-ring-css" aria-hidden="true"></div>
+
+            <div class="glass-window gw-top" data-depth="0.045">
+              <div class="gw-header">
+                <span>01 // OWL STUDY</span>
+                <div class="gw-dots"><span></span><span></span></div>
+              </div>
+              <div class="gw-title">Learning Systems</div>
+              <div class="gw-sub">Academic clarity &amp; focus</div>
+              <div class="gw-bar"><span style="width: 78%;"></span></div>
+            </div>
+
+            <div class="glass-window gw-right" data-depth="0.075">
+              <div class="gw-header">
+                <span>04 // WORLD.COM</span>
+                <div class="gw-dots"><span></span><span></span></div>
+              </div>
+              <div class="gw-title">Interactive Atlas</div>
+              <div class="gw-sub">Global exploration</div>
+              <div class="gw-bar"><span style="width: 64%;"></span></div>
+            </div>
+
+            <div class="glass-window gw-bottom" data-depth="0.03">
+              <div class="gw-header">
+                <span>02 // DAYFLOW OS</span>
+                <div class="gw-dots"><span></span><span></span></div>
+              </div>
+              <div class="gw-title">Personal Flow State</div>
+              <div class="gw-sub">Minimal digital organization</div>
+              <div class="gw-bar"><span style="width: 88%;"></span></div>
+            </div>
+
+            <div class="hero-clock-chip" aria-label="Visitor local time">
+              <span class="ideas-dot" style="width:6px;height:6px;" aria-hidden="true"></span>
+              <span id="localTimeClock">--:--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section class="section" id="about" data-chapter="02 / ABOUT">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left">
+            <span class="section-tag">About Me</span>
+            <h2 class="section-heading reveal-text">More than just a screen.</h2>
+
+            <div class="about-copy">
+              <p class="reveal-fade">
+                <strong>I'm Priyanshu Sharma.</strong> I love exploring technology, developing ideas and creating digital experiences. My journey is driven by curiosity, experimentation and the excitement of bringing something new to life.
+              </p>
+              <p class="reveal-fade">
+                I enjoy learning by building. Each project represents a new challenge, a new idea and an opportunity to improve.
+              </p>
+            </div>
+
+            <!-- Animated PS Signature -->
+            <div class="about-signature" aria-hidden="true">
+              <svg class="signature-svg" viewBox="0 0 140 54">
+                <path class="signature-path" id="psSignaturePath" d="M 14 44 L 18 12 C 18 12, 44 8, 42 22 C 40 34, 18 30, 18 30 M 64 16 C 52 12, 46 22, 58 26 C 72 30, 68 44, 52 42 C 46 41, 78 36, 118 28" />
+              </svg>
+              <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;color:var(--ink-muted);">PRIYANSHU SHARMA</span>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="about-canvas-card" aria-label="Interactive 3D geometric composition">
+              <canvas id="about-canvas"></canvas>
+            </div>
+
+            <div class="identity-list">
+              <div class="identity-item reveal-fade">
+                <div>
+                  <span class="identity-num">01 — CREATOR</span>
+                  <div class="identity-title">Turning ideas into experiences.</div>
+                </div>
+                <span class="identity-sub">Imagination to interface</span>
+              </div>
+              <div class="identity-item reveal-fade">
+                <div>
+                  <span class="identity-num">02 — BUILDER</span>
+                  <div class="identity-title">Making concepts functional.</div>
+                </div>
+                <span class="identity-sub">Craft &amp; execution</span>
+              </div>
+              <div class="identity-item reveal-fade">
+                <div>
+                  <span class="identity-num">03 — LEARNER</span>
+                  <div class="identity-title">Always exploring what's possible.</div>
+                </div>
+                <span class="identity-sub">Endless curiosity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PROJECT UNIVERSE (EXACTLY FIVE PROJECTS)
+         ====================================================================== -->
+    <section class="projects-section" id="projects" data-chapter="03 / PROJECTS">
+      <div class="container">
+        <div class="projects-header">
+          <div>
+            <span class="section-tag">Project Universe</span>
+            <h2 class="section-heading reveal-text">Things I've brought to life.</h2>
+            <p class="section-subtitle">Different ideas. Different experiences. One curiosity.</p>
+          </div>
+          <div class="projects-controls" aria-label="Slide projects">
+            <button class="proj-nav-btn" id="projPrevBtn" type="button" aria-label="Previous project">←</button>
+            <button class="proj-nav-btn" id="projNextBtn" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-track-outer">
+        <div class="projects-track" id="projectsTrack">
+          <!-- PROJECT 01 — OWL STUDY -->
+          <article class="project-card" data-preview="OPEN OWL STUDY ↗">
+            <div class="project-visual pv-owl">
+              <div class="project-visual-inner">
+                <div class="owl-notebook">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <span style="font-family:var(--font-mono);font-size:10px;color:#1E6BFF;font-weight:600;">OWL STUDY // NOTEBOOK</span>
+                    <span style="width:8px;height:8px;border-radius:50%;background:#1E6BFF;"></span>
+                  </div>
+                  <div class="owl-line accent"></div>
+                  <div class="owl-line" style="width:88%;"></div>
+                  <div class="owl-line" style="width:72%;"></div>
+                  <div class="owl-cards">
+                    <div class="owl-mini-card">Study Notes</div>
+                    <div class="owl-mini-card">Focus Modules</div>
+                    <div class="owl-mini-card">Resources</div>
+                    <div class="owl-mini-card">Academic Flow</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <span class="project-index">PROJECT 01</span>
+                <h3 class="project-title">Owl Study</h3>
+                <p class="project-desc">
+                  An educational platform concept designed to support students with learning experiences, academic resources and study organization.
+                </p>
+              </div>
+              <a class="project-cta magnetic" href="https://priyanshu-sh-p.github.io/o/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Owl Study</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — DAYFLOW -->
+          <article class="project-card" data-preview="OPEN DAYFLOW ↗">
+            <div class="project-visual pv-dayflow">
+              <div class="project-visual-inner">
+                <div class="df-grid">
+                  <div class="df-widget df-widget-wide">
+                    <div>
+                      <div style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);">PERSONAL OS</div>
+                      <div class="df-time">Dayflow</div>
+                    </div>
+                    <span style="font-family:var(--font-mono);font-size:11px;padding:4px 10px;border-radius:999px;background:var(--emerald-soft);color:var(--emerald);">ACTIVE</span>
+                  </div>
+                  <div class="df-widget">
+                    <div style="font-size:12px;font-weight:600;margin-bottom:6px;">Tasks</div>
+                    <div class="df-check"><i></i>Plan architecture</div>
+                    <div class="df-check"><i></i>Build prototype</div>
+                  </div>
+                  <div class="df-widget">
+                    <div style="font-size:12px;font-weight:600;margin-bottom:6px;">Rhythm</div>
+                    <div style="height:28px;display:flex;align-items:flex-end;gap:4px;">
+                      <span style="flex:1;height:55%;background:#0D0D0F;border-radius:3px;"></span>
+                      <span style="flex:1;height:90%;background:var(--blue);border-radius:3px;"></span>
+                      <span style="flex:1;height:70%;background:#0D0D0F;border-radius:3px;"></span>
+                      <span style="flex:1;height:100%;background:var(--emerald);border-radius:3px;"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <span class="project-index">PROJECT 02</span>
+                <h3 class="project-title">Dayflow</h3>
+                <p class="project-desc">
+                  A personal productivity and digital organization experience built around the idea of a modern personal operating system.
+                </p>
+              </div>
+              <a class="project-cta magnetic" href="https://priyanshu-sh-p.github.io/-/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Dayflow</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — INKSPACE -->
+          <article class="project-card" data-preview="OPEN INKSPACE ↗">
+            <div class="project-visual pv-inkspace">
+              <div class="project-visual-inner">
+                <div class="ink-canvas">
+                  <div class="ink-meta">CREATIVE STUDIO</div>
+                  <div class="ink-serif">Inkspace.</div>
+                  <div class="ink-stroke"></div>
+                  <div style="font-size:12px;color:rgba(248,247,244,0.72);line-height:1.5;">
+                    Editorial typography, fluid motion &amp; modern web craft.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <span class="project-index">PROJECT 03</span>
+                <h3 class="project-title">Inkspace</h3>
+                <p class="project-desc">
+                  A creative digital project focused on building modern web experiences.
+                </p>
+              </div>
+              <a class="project-cta magnetic" href="https://team-inkspace.github.io/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Inkspace</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 04 — WORLD.COM -->
+          <article class="project-card" data-preview="OPEN WORLD.COM ↗">
+            <div class="project-visual pv-world">
+              <div class="project-visual-inner">
+                <div class="world-wrap">
+                  <svg class="world-globe-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                    <circle cx="90" cy="90" r="72" stroke="#1E6BFF" stroke-width="1.5" fill="rgba(255,255,255,0.55)" />
+                    <ellipse cx="90" cy="90" rx="36" ry="72" stroke="#1E6BFF" stroke-width="1.2" stroke-opacity="0.55" />
+                    <ellipse cx="90" cy="90" rx="72" ry="28" stroke="#1E6BFF" stroke-width="1.2" stroke-opacity="0.55" />
+                    <line x1="18" y1="90" x2="162" y2="90" stroke="#0EA57A" stroke-width="1.2" stroke-dasharray="4 4" />
+                    <circle cx="118" cy="64" r="5" fill="#1E6BFF" />
+                    <circle cx="62" cy="108" r="4" fill="#0EA57A" />
+                  </svg>
+                  <div class="world-pin-card">ATLAS // EXPLORE NATIONS</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <span class="project-index">PROJECT 04</span>
+                <h3 class="project-title">World.com</h3>
+                <p class="project-desc">
+                  An interactive student atlas designed to explore countries, geography and information about our world.
+                </p>
+              </div>
+              <a class="project-cta magnetic" href="https://world-com-hjsa0c.v2.appdeploy.ai/" target="_blank" rel="noopener noreferrer">
+                <span>Explore World.com</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 05 — TRIBE -->
+          <article class="project-card" data-preview="OPEN TRIBE ↗">
+            <div class="project-visual pv-tribe">
+              <div class="project-visual-inner">
+                <div class="tribe-stage">
+                  <div class="tribe-avatars">
+                    <div class="tribe-avatar" style="background:linear-gradient(135deg,#1E6BFF,#60A5FA);"></div>
+                    <div class="tribe-avatar" style="background:linear-gradient(135deg,#0EA57A,#34D399);"></div>
+                    <div class="tribe-avatar" style="background:linear-gradient(135deg,#0D0D0F,#4B5563);"></div>
+                    <span style="margin-left:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-secondary);">CONNECTED</span>
+                  </div>
+                  <div class="tribe-post">
+                    <div style="font-size:13px;font-weight:600;color:var(--ink);">Tribe Feed</div>
+                    <div class="tribe-line" style="width:86%;"></div>
+                    <div class="tribe-line" style="width:62%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-info">
+              <div>
+                <span class="project-index">PROJECT 05</span>
+                <h3 class="project-title">Tribe</h3>
+                <p class="project-desc">
+                  A social media platform focused on creating a modern and engaging social networking experience.
+                </p>
+              </div>
+              <a class="project-cta magnetic" href="https://team-inkspace.github.io/TRIBE/" target="_blank" rel="noopener noreferrer">
+                <span>Explore Tribe</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SKILLS — WHAT I EXPLORE
+         ====================================================================== -->
+    <section class="section" id="skills" data-chapter="04 / SKILLS">
+      <div class="container">
+        <span class="section-tag">What I Explore</span>
+        <h2 class="section-heading reveal-text">Exploring the digital toolbox.</h2>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal-fade">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <h3 class="skill-title">Web Development</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Responsive Web</span>
+              </div>
+            </div>
+            <div class="skill-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="skill-card reveal-fade">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/><path d="M9 12h12"/></svg>
+            </div>
+            <div>
+              <h3 class="skill-title">UI/UX Design</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Visual Hierarchy</span>
+                <span class="skill-tag">Typography</span>
+                <span class="skill-tag">Interaction</span>
+              </div>
+            </div>
+            <div class="skill-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="skill-card reveal-fade">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <div>
+              <h3 class="skill-title">Digital Product Creation</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Concept to Launch</span>
+                <span class="skill-tag">Prototyping</span>
+                <span class="skill-tag">User Flows</span>
+              </div>
+            </div>
+            <div class="skill-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="skill-card reveal-fade">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M18.36 5.64l-2.12 2.12"/><path d="M21 12h-3"/><path d="M18.36 18.36l-2.12-2.12"/><path d="M12 21v-3"/><path d="M5.64 18.36l2.12-2.12"/><path d="M3 12h3"/><path d="M5.64 5.64l2.12 2.12"/></svg>
+            </div>
+            <div>
+              <h3 class="skill-title">Creative Experimentation</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Motion</span>
+                <span class="skill-tag">3D Web</span>
+                <span class="skill-tag">Micro-interactions</span>
+              </div>
+            </div>
+            <div class="skill-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="skill-card reveal-fade">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <h3 class="skill-title">Technology Exploration</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Modern Web</span>
+                <span class="skill-tag">Digital Tools</span>
+                <span class="skill-tag">New Ideas</span>
+              </div>
+            </div>
+            <div class="skill-line" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BEYOND CODE
+         ====================================================================== -->
+    <section class="section" id="beyond" data-chapter="05 / BEYOND CODE" style="padding-top:20px;">
+      <div class="container">
+        <span class="section-tag">Beyond Code</span>
+        <h2 class="section-heading reveal-text">There's more to curiosity.</h2>
+
+        <div class="beyond-grid">
+          <div class="beyond-list">
+            <div class="beyond-card reveal-fade">
+              <span class="beyond-card-num">01</span>
+              <h3 class="beyond-card-title">Learning new technologies.</h3>
+            </div>
+            <div class="beyond-card reveal-fade">
+              <span class="beyond-card-num">02</span>
+              <h3 class="beyond-card-title">Exploring creative ideas.</h3>
+            </div>
+            <div class="beyond-card reveal-fade">
+              <span class="beyond-card-num">03</span>
+              <h3 class="beyond-card-title">Building digital products.</h3>
+            </div>
+            <div class="beyond-card reveal-fade">
+              <span class="beyond-card-num">04</span>
+              <h3 class="beyond-card-title">Education and self-improvement.</h3>
+            </div>
+            <div class="beyond-card reveal-fade">
+              <span class="beyond-card-num">05</span>
+              <h3 class="beyond-card-title">Experimenting with design.</h3>
+            </div>
+            <div class="beyond-card reveal-fade">
+              <span class="beyond-card-num">06</span>
+              <h3 class="beyond-card-title">Discovering new possibilities.</h3>
+            </div>
+          </div>
+
+          <div class="beyond-art" id="beyondArt">
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:rgba(248,247,244,0.56);z-index:2;">INTERACTIVE TYPOGRAPHY</span>
+            <div class="beyond-magnetic-words" id="magneticWords">
+              <span class="mag-word">Wonder.</span>
+              <span class="mag-word">Sketch.</span>
+              <span class="mag-word">Iterate.</span>
+              <span class="mag-word">Question.</span>
+              <span class="mag-word">Create.</span>
+              <span class="mag-word">Evolve.</span>
+            </div>
+            <span style="font-size:13.5px;color:rgba(248,247,244,0.68);z-index:2;">Hover across the words — curiosity responds.</span>
+            <div class="beyond-orb" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MY CREATIVE PHILOSOPHY (DARK SECTION + THREE.JS COSMOS)
+         ====================================================================== -->
+    <section class="philosophy-section" id="philosophy" data-chapter="06 / PHILOSOPHY" data-dark="true">
+      <canvas id="cosmos-canvas"></canvas>
+      <div class="container philosophy-inner">
+        <span class="section-tag" style="color:#60A5FA;">Creative Philosophy</span>
+
+        <div class="philosophy-words" id="philosophyWords">
+          <div class="philosophy-word" data-lit="accent-blue">DREAM.</div>
+          <div class="philosophy-word" data-lit="">BUILD.</div>
+          <div class="philosophy-word" data-lit="accent-emerald">EXPERIMENT.</div>
+          <div class="philosophy-word" data-lit="">REPEAT.</div>
+        </div>
+
+        <p class="philosophy-copy reveal-fade">
+          I believe curiosity is the beginning of creation. Every experiment teaches something, every project opens a new possibility, and every idea deserves a chance to become real.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT — THE FINAL IMPRESSION (NO FORM)
+         ====================================================================== -->
+    <section class="contact-section" id="contact" data-chapter="07 / CONTACT">
+      <div class="container">
+        <span class="section-tag">Contact</span>
+        <h2 class="contact-heading reveal-text">Let's create something meaningful.</h2>
+        <p class="section-subtitle">
+          Have an idea, a question or just want to connect? I'd love to hear from you.
+        </p>
+
+        <div class="email-grid">
+          <div class="email-card reveal-fade">
+            <div>
+              <span class="email-label">Direct Channel 01</span>
+              <div style="margin-top:8px;">
+                <a class="email-address" href="mailto:team.owl.study@gmail.com">team.owl.study@gmail.com</a>
+              </div>
+            </div>
+            <div class="email-actions">
+              <a class="email-action-btn magnetic" href="mailto:team.owl.study@gmail.com">Send Email ↗</a>
+              <button class="email-action-btn copy-email-btn" type="button" data-email="team.owl.study@gmail.com">Copy Address</button>
+            </div>
+          </div>
+
+          <div class="email-card reveal-fade">
+            <div>
+              <span class="email-label">Direct Channel 02</span>
+              <div style="margin-top:8px;">
+                <a class="email-address" href="mailto:team.inkspace@gmail.com">team.inkspace@gmail.com</a>
+              </div>
+            </div>
+            <div class="email-actions">
+              <a class="email-action-btn magnetic" href="mailto:team.inkspace@gmail.com">Send Email ↗</a>
+              <button class="email-action-btn copy-email-btn" type="button" data-email="team.inkspace@gmail.com">Copy Address</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PREMIUM OVERSIZED FOOTER
+       ======================================================================== -->
+  <footer class="footer" id="footer" data-dark="true">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="footer-top">
+        <div>
+          <div style="font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:10px;">Priyanshu Sharma</div>
+          <p style="color:rgba(248,247,244,0.68);max-width:300px;font-size:14.5px;line-height:1.6;">
+            Designed with curiosity. Built with creativity.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#beyond">Beyond Code</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Projects</div>
+          <ul class="footer-links">
+            <li><a href="https://priyanshu-sh-p.github.io/o/" target="_blank" rel="noopener noreferrer">Owl Study ↗</a></li>
+            <li><a href="https://priyanshu-sh-p.github.io/-/" target="_blank" rel="noopener noreferrer">Dayflow ↗</a></li>
+            <li><a href="https://team-inkspace.github.io/" target="_blank" rel="noopener noreferrer">Inkspace ↗</a></li>
+            <li><a href="https://world-com-hjsa0c.v2.appdeploy.ai/" target="_blank" rel="noopener noreferrer">World.com ↗</a></li>
+            <li><a href="https://team-inkspace.github.io/TRIBE/" target="_blank" rel="noopener noreferrer">Tribe ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="mailto:team.owl.study@gmail.com">team.owl.study@gmail.com</a></li>
+            <li><a href="mailto:team.inkspace@gmail.com">team.inkspace@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">PRIYANSHU SHARMA</div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Priyanshu Sharma. All rights reserved.</span>
+        <button class="back-to-top magnetic" id="backToTopBtn" type="button">Back to top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SECRET INTERACTIVE EXPERIENCE OVERLAY
+       ======================================================================== -->
+  <div class="secret-overlay" id="secretOverlay" role="dialog" aria-modal="true" aria-label="Secret Curiosity Mode" aria-hidden="true">
+    <canvas id="secret-canvas"></canvas>
+    <div class="secret-content">
+      <div class="secret-badge">PS</div>
+      <h2 class="secret-title">Curiosity built this.<br /><span>What's next?</span></h2>
+      <p style="color:rgba(248,247,244,0.72);font-size:16px;max-width:460px;">
+        You discovered the hidden layer of the universe. Every great product starts with someone clicking one extra time.
+      </p>
+      <button class="secret-btn" id="exitSecretBtn" type="button">Back to reality</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PLAYFUL CUSTOM 404 VIEW (Triggered by #/404 or ?404 or footer link)
+       ======================================================================== -->
+  <div class="not-found-view" id="notFoundView" role="dialog" aria-label="404 Page Not Found">
+    <span style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.2em;color:var(--blue);margin-bottom:14px;">ERROR 404 // COORDINATES UNKNOWN</span>
+    <h2 style="font-size:clamp(3rem,9vw,7rem);font-weight:800;letter-spacing:-0.05em;line-height:0.95;margin-bottom:18px;">Lost in curiosity.</h2>
+    <p style="max-width:440px;color:var(--ink-secondary);margin-bottom:28px;">
+      This corner of the digital universe hasn't been built yet — or maybe it's waiting for the next experiment.
+    </p>
+    <button class="btn btn-primary" id="close404Btn" type="button">Return to Reality →</button>
+  </div>
+
+  <!-- ========================================================================
+       PPT / KEYNOTE PROJECT SLIDE DECK OVERLAY
+       ======================================================================== -->
+  <div class="ppt-overlay" id="pptOverlay" role="dialog" aria-modal="true" aria-label="Project Slide Presentation" aria-hidden="true">
+    <div class="ppt-topbar">
+      <span class="ppt-counter" id="pptCounter">SLIDE 01 / 05</span>
+      <div class="ppt-progress-track" aria-hidden="true">
+        <div class="ppt-progress-fill" id="pptProgressFill"></div>
+      </div>
+      <button class="ppt-close-btn" id="pptCloseBtn" type="button">Exit Slides ×</button>
+    </div>
+
+    <div class="ppt-stage" id="pptStage">
+      <div class="ppt-visual-box" id="pptVisualBox"></div>
+      <div class="ppt-info-box" id="pptInfoBox">
+        <div class="ppt-slide-meta" id="pptSlideMeta">PROJECT 01</div>
+        <h2 class="ppt-slide-title" id="pptSlideTitle">Owl Study</h2>
+        <p class="ppt-slide-desc" id="pptSlideDesc"></p>
+        <a class="project-cta magnetic" id="pptSlideLink" href="https://priyanshu-sh-p.github.io/o/" target="_blank" rel="noopener noreferrer" style="background:#ffffff;color:#0D0D0F;">
+          <span id="pptSlideLinkLabel">Explore Owl Study</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="ppt-bottombar">
+      <div class="ppt-dots" id="pptDots" role="tablist" aria-label="Project slides"></div>
+      <div class="ppt-arrows">
+        <button class="ppt-arrow-btn" id="pptPrevBtn" type="button" aria-label="Previous slide">←</button>
+        <button class="ppt-arrow-btn" id="pptNextBtn" type="button" aria-label="Next slide">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC + GSAP + THREE.JS SCENES
+       ======================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+    if (hasGSAP) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    /* ------------------------------------------------------------------------
+       1. DYNAMIC YEAR & VISITOR LOCAL TIME CLOCK
+       ------------------------------------------------------------------------ */
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const clockEl = document.getElementById('localTimeClock');
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* ------------------------------------------------------------------------
+       2. CINEMATIC INTRODUCTION (Optimized, no fake delay, remembers visit)
+       ------------------------------------------------------------------------ */
+    const introOverlay = document.getElementById('introOverlay');
+    const introSkipBtn = document.getElementById('introSkipBtn');
+    const INTRO_KEY = 'ps_portfolio_intro_seen_v1';
+
+    function completeIntro(immediate = false) {
+      try { localStorage.setItem(INTRO_KEY, '1'); } catch (_) {}
+      if (immediate || prefersReducedMotion || !hasGSAP) {
+        introOverlay.classList.add('is-hidden');
+        triggerHeroEntrance();
+        return;
+      }
+      gsap.to(introOverlay, {
+        opacity: 0,
+        scale: 1.04,
+        filter: 'blur(14px)',
+        duration: 0.75,
+        ease: 'power3.inOut',
+        onComplete: () => {
+          introOverlay.classList.add('is-hidden');
+          triggerHeroEntrance();
+        }
+      });
+    }
+
+    let introTimeline = null;
+    if (localStorage.getItem(INTRO_KEY) === '1' || prefersReducedMotion) {
+      introOverlay.classList.add('is-hidden');
+      triggerHeroEntrance();
+    } else if (hasGSAP) {
+      introTimeline = gsap.timeline({
+        onComplete: () => completeIntro(false)
+      });
+      introTimeline
+        .to('#introAmbient', { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
+        .to('#introRing', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.05)
+        .to('#introPsText', { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.3)
+        .to('#introProgressFill', { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.15)
+        .to('#introPhrase', { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0.55)
+        .to('#introWelcome', { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0.78)
+        .to({}, { duration: 0.45 });
+    } else {
+      setTimeout(() => completeIntro(true), 900);
+    }
+
+    introSkipBtn.addEventListener('click', () => {
+      if (introTimeline) introTimeline.kill();
+      completeIntro(false);
+    });
+
+    /* ------------------------------------------------------------------------
+       3. HERO ENTRANCE & CHARACTER ANIMATION
+       ------------------------------------------------------------------------ */
+    function triggerHeroEntrance() {
+      if (prefersReducedMotion || !hasGSAP) return;
+      gsap.from('.hero-stagger', {
+        y: 26,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+      gsap.from('.hero-line', {
+        yPercent: 110,
+        opacity: 0,
+        duration: 0.95,
+        stagger: 0.12,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity'
+      });
+      gsap.from('.hero-sculpture', {
+        scale: 0.94,
+        opacity: 0,
+        duration: 1.05,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       4. NAVIGATION, SCROLL PROGRESS & CHAPTER HUD
+       ------------------------------------------------------------------------ */
+    const navbar = document.getElementById('navbar');
+    const progressBar = document.getElementById('scrollProgressBar');
+    const chapterHud = document.getElementById('chapterHud');
+    const chapterHudText = document.getElementById('chapterHudText');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = Array.from(document.querySelectorAll('section[data-chapter]'));
+
+    function onScrollUpdate() {
+      const scrollY = window.scrollY;
+      navbar.classList.toggle('is-scrolled', scrollY > 36);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+
+      let currentSection = sections[0];
+      const probeY = scrollY + window.innerHeight * 0.38;
+      for (const sec of sections) {
+        if (sec.offsetTop <= probeY) {
+          currentSection = sec;
+        }
+      }
+
+      if (currentSection) {
+        const id = currentSection.getAttribute('id');
+        chapterHudText.textContent = currentSection.getAttribute('data-chapter') || '';
+        const isDark = currentSection.getAttribute('data-dark') === 'true';
+        chapterHud.classList.toggle('is-dark', isDark);
+        navbar.classList.toggle('is-dark-section', isDark);
+
+        const footerEl = document.getElementById('footer');
+        const nearFooter = footerEl && footerEl.getBoundingClientRect().top < window.innerHeight - 60;
+        chapterHud.style.opacity = nearFooter ? '0' : '1';
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', onScrollUpdate, { passive: true });
+    onScrollUpdate();
+
+    // Mobile Menu
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-menu-link');
+
+    function setMobileMenu(open) {
+      navToggle.classList.toggle('is-open', open);
+      mobileMenu.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    navToggle.addEventListener('click', () => {
+      setMobileMenu(!mobileMenu.classList.contains('is-open'));
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    /* ------------------------------------------------------------------------
+       5. CUSTOM CURSOR, MAGNETIC ELEMENTS & HERO GLASS PARALLAX
+       ------------------------------------------------------------------------ */
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const cursorGlow = document.getElementById('cursorGlow');
+    const projectCursorBadge = document.getElementById('projectCursorBadge');
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    if (isFinePointer && !prefersReducedMotion) {
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+        cursorGlow.style.opacity = '1';
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+        cursorGlow.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+        projectCursorBadge.style.setProperty('--cx', `${mouseX + 16}px`);
+        projectCursorBadge.style.setProperty('--cy', `${mouseY + 16}px`);
+      }, { passive: true });
+
+      function animateCursorRing() {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        requestAnimationFrame(animateCursorRing);
+      }
+      requestAnimationFrame(animateCursorRing);
+
+      document.querySelectorAll('a, button, .project-card, .email-card, .skill-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hovering'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hovering'));
+      });
+
+      // Magnetic hover effect
+      document.querySelectorAll('.magnetic').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+        });
+      });
+    }
+
+    // Hero Floating Glass Windows Parallax
+    const heroSculpture = document.getElementById('heroSculpture');
+    const glassWindows = document.querySelectorAll('.glass-window[data-depth]');
+    if (heroSculpture && !prefersReducedMotion) {
+      heroSculpture.addEventListener('mousemove', (e) => {
+        const rect = heroSculpture.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        glassWindows.forEach((win) => {
+          const depth = parseFloat(win.dataset.depth || '0.04') * 320;
+          win.style.transform = `translate3d(${nx * depth}px, ${ny * depth}px, 0) rotateX(${-ny * 8}deg) rotateY(${nx * 8}deg)`;
+        });
+      });
+      heroSculpture.addEventListener('mouseleave', () => {
+        glassWindows.forEach((win) => {
+          win.style.transform = '';
+        });
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PROJECT UNIVERSE CONTROLS & CURSOR PREVIEW BADGE
+       ------------------------------------------------------------------------ */
+    const projectsTrack = document.getElementById('projectsTrack');
+    const projPrevBtn = document.getElementById('projPrevBtn');
+    const projNextBtn = document.getElementById('projNextBtn');
+
+    if (projPrevBtn && projNextBtn && projectsTrack) {
+      const step = () => Math.min(780, window.innerWidth * 0.8);
+      projPrevBtn.addEventListener('click', () => projectsTrack.scrollBy({ left: -step(), behavior: 'smooth' }));
+      projNextBtn.addEventListener('click', () => projectsTrack.scrollBy({ left: step(), behavior: 'smooth' }));
+
+      // Smooth drag-to-slide on desktop
+      let isDown = false, startX = 0, scrollStart = 0;
+      projectsTrack.style.cursor = 'grab';
+      projectsTrack.addEventListener('mousedown', (e) => {
+        if (e.target.closest('a, button')) return;
+        isDown = true;
+        projectsTrack.style.cursor = 'grabbing';
+        startX = e.pageX - projectsTrack.offsetLeft;
+        scrollStart = projectsTrack.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => {
+        isDown = false;
+        projectsTrack.style.cursor = 'grab';
+      });
+      projectsTrack.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - projectsTrack.offsetLeft;
+        projectsTrack.scrollLeft = scrollStart - (x - startX) * 1.35;
+      });
+    }
+
+    document.querySelectorAll('.project-card[data-preview]').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        projectCursorBadge.textContent = card.getAttribute('data-preview');
+        projectCursorBadge.classList.add('is-visible');
+      });
+      card.addEventListener('mouseleave', () => {
+        projectCursorBadge.classList.remove('is-visible');
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       7. BEYOND CODE — MAGNETIC TYPOGRAPHY EXPERIMENT
+       ------------------------------------------------------------------------ */
+    const magWords = document.querySelectorAll('.mag-word');
+    if (!prefersReducedMotion && isFinePointer) {
+      magWords.forEach((word) => {
+        word.addEventListener('mousemove', (e) => {
+          const r = word.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.35;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+          word.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.06)`;
+        });
+        word.addEventListener('mouseleave', () => {
+          word.style.transform = '';
+        });
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       8. SCROLL-TRIGGERED ANIMATIONS (GSAP + ScrollTrigger)
+       ------------------------------------------------------------------------ */
+    if (hasGSAP && !prefersReducedMotion) {
+      gsap.utils.toArray('.reveal-fade').forEach((el) => {
+        gsap.from(el, {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 86%',
+            once: true
+          }
+        });
+      });
+
+      // Lenis Smooth Inertial Scrolling synced with GSAP ScrollTrigger
+      if (typeof window.Lenis !== 'undefined') {
+        const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Split-Text Word-by-Word Masked Reveal on Section Headings
+      document.querySelectorAll('.reveal-text').forEach((heading) => {
+        const words = heading.textContent.trim().split(/\s+/);
+        heading.innerHTML = words
+          .map((w) => `<span class="split-word"><span class="split-word-inner">${w}</span></span>`)
+          .join(' ');
+        gsap.from(heading.querySelectorAll('.split-word-inner'), {
+          yPercent: 110,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.06,
+          ease: 'power4.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 85%',
+            once: true
+          }
+        });
+      });
+
+      // Staggered Card Entrances
+      gsap.from('.skill-card', {
+        y: 34,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '.skills-grid', start: 'top 84%', once: true }
+      });
+
+      gsap.from('.beyond-card', {
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '.beyond-list', start: 'top 84%', once: true }
+      });
+
+      // Smooth 3D Card Tilt (Fine Pointer)
+      if (isFinePointer) {
+        document.querySelectorAll('.project-card, .skill-card, .email-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            gsap.to(card, {
+              rotateY: nx * 5,
+              rotateX: -ny * 5,
+              transformPerspective: 1000,
+              duration: 0.45,
+              ease: 'power2.out'
+            });
+          });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+              rotateY: 0,
+              rotateX: 0,
+              duration: 0.65,
+              ease: 'elastic.out(1, 0.5)'
+            });
+          });
+        });
+      }
+
+      gsap.to('#psSignaturePath', {
+        strokeDashoffset: 0,
+        duration: 1.4,
+        ease: 'power2.inOut',
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 70%',
+          once: true
+        }
+      });
+
+      // Philosophy Word-by-Word Scroll Reveal
+      document.querySelectorAll('.philosophy-word').forEach((word) => {
+        const litClass = word.dataset.lit;
+        ScrollTrigger.create({
+          trigger: word,
+          start: 'top 72%',
+          end: 'bottom 25%',
+          onEnter: () => {
+            word.classList.add('is-lit');
+            if (litClass) word.classList.add(litClass);
+          },
+          onLeaveBack: () => {
+            word.classList.remove('is-lit');
+            if (litClass) word.classList.remove(litClass);
+          }
+        });
+      });
+
+      // Footer Glow Finale
+      ScrollTrigger.create({
+        trigger: '#footer',
+        start: 'top 85%',
+        onEnter: () => document.getElementById('footer').classList.add('is-bottom-lit')
+      });
+    } else {
+      document.querySelectorAll('.philosophy-word').forEach((w) => {
+        w.classList.add('is-lit');
+        if (w.dataset.lit) w.classList.add(w.dataset.lit);
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       9. COPY-TO-CLIPBOARD EMAIL INTERACTION
+       ------------------------------------------------------------------------ */
+    document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-email');
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const original = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('is-copied');
+        }, 2000);
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       10. SECRET INTERACTIVE EXPERIENCE (3x PS LOGO CLICK OR 'P' KEY)
+       ------------------------------------------------------------------------ */
+    const psLogoBtn = document.getElementById('psLogoBtn');
+    const logoPulse = document.getElementById('logoPulse');
+    const secretOverlay = document.getElementById('secretOverlay');
+    const exitSecretBtn = document.getElementById('exitSecretBtn');
+
+    let psClickCount = 0;
+    let psClickTimer = null;
+
+    function openSecretMode() {
+      secretOverlay.classList.add('is-active');
+      secretOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      exitSecretBtn.focus();
+    }
+
+    function closeSecretMode() {
+      secretOverlay.classList.remove('is-active');
+      secretOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    psLogoBtn.addEventListener('click', () => {
+      logoPulse.classList.remove('is-ping');
+      void logoPulse.offsetWidth;
+      logoPulse.classList.add('is-ping');
+
+      psClickCount += 1;
+      clearTimeout(psClickTimer);
+      if (psClickCount >= 3) {
+        psClickCount = 0;
+        openSecretMode();
+      } else {
+        psClickTimer = setTimeout(() => { psClickCount = 0; }, 1200);
+      }
+    });
+
+    exitSecretBtn.addEventListener('click', closeSecretMode);
+
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+      if (isEditable) return;
+
+      if (e.key === 'Escape') {
+        if (secretOverlay.classList.contains('is-active')) closeSecretMode();
+        if (mobileMenu.classList.contains('is-open')) setMobileMenu(false);
+        if (notFoundView.classList.contains('is-visible')) close404();
+        return;
+      }
+
+      if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (secretOverlay.classList.contains('is-active')) {
+          closeSecretMode();
+        } else {
+          openSecretMode();
+        }
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       11. BACK TO TOP & CUSTOM 404 ROUTE
+       ------------------------------------------------------------------------ */
+    document.getElementById('backToTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    const notFoundView = document.getElementById('notFoundView');
+    function open404() { notFoundView.classList.add('is-visible'); }
+    function close404() {
+      notFoundView.classList.remove('is-visible');
+      if (window.location.hash === '#/404') history.replaceState(null, '', '#home');
+    }
+    document.getElementById('open404DemoBtn')?.addEventListener('click', open404);
+    document.getElementById('close404Btn')?.addEventListener('click', close404);
+    if (window.location.hash === '#/404' || window.location.search.includes('404')) open404();
+
+    /* ------------------------------------------------------------------------
+       11B. PPT / KEYNOTE PROJECT SLIDE DECK CONTROLLER + SCROLL PARALLAX
+       ------------------------------------------------------------------------ */
+    const pptOverlay = document.getElementById('pptOverlay');
+    const openPptBtn = document.getElementById('openPptBtn');
+    const pptCloseBtn = document.getElementById('pptCloseBtn');
+    const pptPrevBtn = document.getElementById('pptPrevBtn');
+    const pptNextBtn = document.getElementById('pptNextBtn');
+    const pptCounter = document.getElementById('pptCounter');
+    const pptProgressFill = document.getElementById('pptProgressFill');
+    const pptVisualBox = document.getElementById('pptVisualBox');
+    const pptSlideMeta = document.getElementById('pptSlideMeta');
+    const pptSlideTitle = document.getElementById('pptSlideTitle');
+    const pptSlideDesc = document.getElementById('pptSlideDesc');
+    const pptSlideLink = document.getElementById('pptSlideLink');
+    const pptSlideLinkLabel = document.getElementById('pptSlideLinkLabel');
+    const pptDotsWrap = document.getElementById('pptDots');
+    const pptStage = document.getElementById('pptStage');
+
+    const projectCards = Array.from(document.querySelectorAll('.project-card'));
+    let currentSlide = 0;
+
+    // Build slide dots
+    projectCards.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'ppt-dot' + (idx === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      dot.addEventListener('click', () => renderPptSlide(idx, idx > currentSlide ? 1 : -1));
+      pptDotsWrap.appendChild(dot);
+    });
+
+    function renderPptSlide(index, dir = 1) {
+      currentSlide = (index + projectCards.length) % projectCards.length;
+      const card = projectCards[currentSlide];
+      const visual = card.querySelector('.project-visual');
+      const meta = card.querySelector('.project-index').textContent;
+      const title = card.querySelector('.project-title').textContent;
+      const desc = card.querySelector('.project-desc').textContent;
+      const cta = card.querySelector('.project-cta');
+
+      pptCounter.textContent = `SLIDE 0${currentSlide + 1} / 0${projectCards.length}`;
+      pptProgressFill.style.width = `${((currentSlide + 1) / projectCards.length) * 100}%`;
+
+      pptVisualBox.className = 'ppt-visual-box ' + Array.from(visual.classList).filter((c) => c !== 'project-visual').join(' ');
+      pptVisualBox.innerHTML = visual.innerHTML;
+      pptSlideMeta.textContent = meta;
+      pptSlideTitle.textContent = title;
+      pptSlideDesc.textContent = desc.trim();
+      pptSlideLink.href = cta.href;
+      pptSlideLinkLabel.textContent = cta.querySelector('span').textContent;
+
+      Array.from(pptDotsWrap.children).forEach((d, i) => d.classList.toggle('is-active', i === currentSlide));
+
+      if (hasGSAP && !prefersReducedMotion) {
+        gsap.fromTo(
+          [pptVisualBox, '#pptInfoBox'],
+          { x: dir * 42, opacity: 0, scale: 0.97 },
+          { x: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out' }
+        );
+      }
+    }
+
+    function openPpt(startIndex = 0) {
+      renderPptSlide(startIndex, 1);
+      pptOverlay.classList.add('is-open');
+      pptOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      pptCloseBtn.focus();
+    }
+
+    function closePpt() {
+      pptOverlay.classList.remove('is-open');
+      pptOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    if (openPptBtn) openPptBtn.addEventListener('click', () => openPpt(0));
+    if (pptCloseBtn) pptCloseBtn.addEventListener('click', closePpt);
+    if (pptPrevBtn) pptPrevBtn.addEventListener('click', () => renderPptSlide(currentSlide - 1, -1));
+    if (pptNextBtn) pptNextBtn.addEventListener('click', () => renderPptSlide(currentSlide + 1, 1));
+
+    // Keyboard support for PPT mode
+    window.addEventListener('keydown', (e) => {
+      if (!pptOverlay.classList.contains('is-open')) return;
+      if (e.key === 'ArrowRight') renderPptSlide(currentSlide + 1, 1);
+      else if (e.key === 'ArrowLeft') renderPptSlide(currentSlide - 1, -1);
+      else if (e.key === 'Escape') closePpt();
+    });
+
+    // Touch swipe support for PPT mode
+    let touchStartX = 0;
+    pptStage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    pptStage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        renderPptSlide(currentSlide + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Smooth ScrollTrigger Parallax Scrub on Hero Sculpture & Section Tags
+    if (hasGSAP && !prefersReducedMotion) {
+      gsap.to('.hero-sculpture', {
+        y: -36,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       12. THREE.JS WEBGL SCENES (HERO SCULPTURE, ABOUT FORM, COSMOS)
+       ------------------------------------------------------------------------ */
+    function initThreeScenes() {
+      // Scene A: Hero 3D Digital Sculpture
+      const heroCanvas = document.getElementById('hero-canvas');
+      if (heroCanvas) {
+        const renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0, 6.2);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+        scene.add(ambientLight);
+        const blueLight = new THREE.PointLight(0x1E6BFF, 14, 20);
+        blueLight.position.set(3.2, 2.6, 4);
+        scene.add(blueLight);
+        const emeraldLight = new THREE.PointLight(0x0EA57A, 10, 20);
+        emeraldLight.position.set(-3.2, -2.2, 3.5);
+        scene.add(emeraldLight);
+
+        // Central Sculptural Core
+        const coreGeo = new THREE.IcosahedronGeometry(1.18, 1);
+        const coreMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          metalness: 0.15,
+          roughness: 0.18,
+          transmission: 0.45,
+          thickness: 1.2,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.12
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        group.add(coreMesh);
+
+        // Wireframe Geodesic Cage
+        const cageGeo = new THREE.IcosahedronGeometry(1.48, 1);
+        const cageMat = new THREE.MeshBasicMaterial({
+          color: 0x1E6BFF,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.24
+        });
+        const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+        group.add(cageMesh);
+
+        // Rotating Orbital Rings
+        const ringGeo1 = new THREE.TorusGeometry(2.02, 0.018, 16, 120);
+        const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x1E6BFF, transparent: true, opacity: 0.55 });
+        const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+        ring1.rotation.x = Math.PI * 0.34;
+        ring1.rotation.y = Math.PI * 0.16;
+        group.add(ring1);
+
+        const ringGeo2 = new THREE.TorusGeometry(2.34, 0.014, 16, 120);
+        const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x0EA57A, transparent: true, opacity: 0.48 });
+        const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+        ring2.rotation.x = -Math.PI * 0.28;
+        ring2.rotation.y = -Math.PI * 0.22;
+        group.add(ring2);
+
+        // Glowing Particles
+        const pCount = 140;
+        const pPositions = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount; i++) {
+          const r = 2.0 + Math.random() * 2.2;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          pPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          pPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+          pPositions[i * 3 + 2] = r * Math.cos(phi);
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x1E6BFF, size: 0.045, transparent: true, opacity: 0.65 });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        let targetRotX = 0;
+        let targetRotY = 0;
+        heroSculpture.addEventListener('mousemove', (e) => {
+          const rect = heroSculpture.getBoundingClientRect();
+          targetRotY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.85;
+          targetRotX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.65;
+        });
+
+        function resizeHero() {
+          const w = heroSculpture.clientWidth;
+          const h = heroSculpture.clientHeight;
+          if (!w || !h) return;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resizeHero();
+        window.addEventListener('resize', resizeHero);
+
+        function animateHero(time) {
+          requestAnimationFrame(animateHero);
+          if (!prefersReducedMotion) {
+            const t = time * 0.0005;
+            coreMesh.rotation.y = t * 0.7;
+            coreMesh.rotation.x = t * 0.35;
+            cageMesh.rotation.y = -t * 0.4;
+            ring1.rotation.z = t * 0.5;
+            ring2.rotation.z = -t * 0.42;
+            particles.rotation.y = t * 0.2;
+          }
+          group.rotation.y += (targetRotY - group.rotation.y) * 0.06;
+          group.rotation.x += (targetRotX - group.rotation.x) * 0.06;
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animateHero);
+      }
+
+      // Scene B: About Kinetic Torus Knot
+      const aboutCanvas = document.getElementById('about-canvas');
+      if (aboutCanvas) {
+        const renderer = new THREE.WebGLRenderer({ canvas: aboutCanvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.z = 4.5;
+
+        const light1 = new THREE.DirectionalLight(0x1E6BFF, 2.6);
+        light1.position.set(3, 3, 4);
+        scene.add(light1);
+        const light2 = new THREE.DirectionalLight(0x0EA57A, 2.0);
+        light2.position.set(-3, -2, 3);
+        scene.add(light2);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+
+        const knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.05, 0.28, 120, 24),
+          new THREE.MeshStandardMaterial({ color: 0x16181D, metalness: 0.7, roughness: 0.22 })
+        );
+        scene.add(knot);
+
+        let mx = 0, my = 0;
+        aboutCanvas.addEventListener('mousemove', (e) => {
+          const r = aboutCanvas.getBoundingClientRect();
+          mx = ((e.clientX - r.left) / r.width - 0.5) * 1.4;
+          my = ((e.clientY - r.top) / r.height - 0.5) * 1.1;
+        });
+
+        function resizeAbout() {
+          const p = aboutCanvas.parentElement;
+          if (!p) return;
+          renderer.setSize(p.clientWidth, p.clientHeight, false);
+          camera.aspect = p.clientWidth / p.clientHeight;
+          camera.updateProjectionMatrix();
+        }
+        resizeAbout();
+        window.addEventListener('resize', resizeAbout);
+
+        function animateAbout(time) {
+          requestAnimationFrame(animateAbout);
+          if (!prefersReducedMotion) {
+            knot.rotation.y = time * 0.00045 + mx;
+            knot.rotation.x = time * 0.00025 + my;
+          }
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animateAbout);
+      }
+
+      // Scene C: Philosophy & Secret Mode Particle Cosmos
+      function mountParticleCosmos(canvasEl, count, colorHex) {
+        if (!canvasEl) return;
+        const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, alpha: true, antialias: false });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+        camera.position.z = 5;
+
+        const pos = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = (Math.random() - 0.5) * 14;
+          pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+          pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const mat = new THREE.PointsMaterial({ color: colorHex, size: 0.035, transparent: true, opacity: 0.72 });
+        const pts = new THREE.Points(geo, mat);
+        scene.add(pts);
+
+        function resizeCosmos() {
+          const p = canvasEl.parentElement;
+          if (!p) return;
+          renderer.setSize(p.clientWidth, p.clientHeight, false);
+          camera.aspect = p.clientWidth / p.clientHeight;
+          camera.updateProjectionMatrix();
+        }
+        resizeCosmos();
+        window.addEventListener('resize', resizeCosmos);
+
+        function animateCosmos(time) {
+          requestAnimationFrame(animateCosmos);
+          if (!prefersReducedMotion) {
+            pts.rotation.y = time * 0.00008;
+            pts.rotation.x = Math.sin(time * 0.00012) * 0.1;
+          }
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animateCosmos);
+      }
+
+      mountParticleCosmos(document.getElementById('cosmos-canvas'), 320, 0x60A5FA);
+      mountParticleCosmos(document.getElementById('secret-canvas'), 380, 0x34D399);
+    }
+
+    try {
+      initThreeScenes();
+    } catch (err) {
+      console.warn('WebGL fallback active:', err);
+    }
+  </script>
+</body>
+</html>
